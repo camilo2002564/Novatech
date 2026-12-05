@@ -22,6 +22,7 @@ class IncidentViewSet(
     mixins.UpdateModelMixin,
     viewsets.GenericViewSet,
 ):
+    permission_classes = [IsAuthenticated, IsAnalystorAdminForUpdate, CanManageIncident]
     http_method_names = ["get", "post", "patch", "head", "options"]
     
 
